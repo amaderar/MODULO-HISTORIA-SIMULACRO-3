@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<title>Simulacro Historia — Historia Universal — Imperialismo, Guerras Mundiales y Guerra Fría — Asesorías Académicas Izamal</title>
+<style>
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--azul:#0033cc;--azul-dark:#002299;--azul-light:#e8eeff;--naranja:#ff4500;--naranja-mid:#ff8c00;--bg:#f0f4ff;--card:#fff;--txt:#1a1a2e;--sub:#5a6080;--rad:14px;--shadow:0 6px 24px rgba(0,51,204,.13);}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:0 0 30px;}
+.hero{width:100%;background:linear-gradient(135deg,#0033cc 0%,#0011aa 60%,#001188 100%);padding:24px 20px 18px;display:flex;flex-direction:column;align-items:center;margin-bottom:18px;box-shadow:0 4px 20px rgba(0,0,0,.25);}
+.hero-inner{max-width:760px;width:100%;display:flex;align-items:center;gap:16px;}
+.hero-logo{width:76px;height:76px;flex-shrink:0;background:#fff;border-radius:50%;padding:5px;box-shadow:0 4px 14px rgba(0,0,0,.3);}
+.hero-logo img{width:100%;height:100%;object-fit:contain;border-radius:50%;}
+.hero-title{font-size:1.15rem;font-weight:800;color:#fff;line-height:1.2;}
+.hero-title span{color:#ff8c00}
+.hero-subtitle{font-size:.76rem;color:rgba(255,255,255,.8);margin-top:4px;line-height:1.5;}
+.hero-badge{display:inline-block;background:rgba(255,140,0,.25);border:1px solid rgba(255,140,0,.5);border-radius:20px;padding:3px 12px;font-size:.68rem;color:#ffd080;font-weight:700;margin-top:6px;}
+.hero-stripe{width:100%;height:4px;background:linear-gradient(90deg,#ff4500,#ff8c00,#ff4500);margin-top:16px;border-radius:3px;opacity:.7;}
+.wrap{width:100%;max-width:760px;padding:0 12px;}
+.card{background:var(--card);border-radius:var(--rad);box-shadow:var(--shadow);padding:22px 20px;margin-bottom:14px;}
+#screen-home h2{font-size:1.2rem;text-align:center;margin-bottom:6px;color:var(--azul);font-weight:800;}
+.home-sub{text-align:center;color:var(--sub);margin-bottom:18px;font-size:.84rem;line-height:1.6;}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;}
+.info-card{background:var(--azul-light);border-radius:12px;padding:13px 8px;text-align:center;border:2px solid #c0d0f0;}
+.info-card .val{font-size:1.3rem;font-weight:800;color:var(--azul);}
+.info-card .lbl{font-size:.7rem;color:var(--sub);margin-top:3px;font-weight:600;}
+.btn-primary{width:100%;border:none;border-radius:12px;padding:14px;cursor:pointer;font-size:.97rem;font-weight:800;background:linear-gradient(135deg,var(--naranja),var(--naranja-mid));color:#fff;box-shadow:0 4px 14px rgba(255,69,0,.35);transition:opacity .2s,transform .1s;}
+.btn-primary:hover{opacity:.92;}.btn-primary:active{transform:scale(.98);}
+#screen-exam{padding:0;}
+.exam-header{padding:14px 20px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
+.lectura-pill{font-size:.76rem;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--azul),var(--azul-dark));padding:5px 13px;border-radius:20px;max-width:65%;line-height:1.3;}
+.timer-box{font-size:1rem;font-weight:800;padding:5px 13px;border-radius:20px;background:var(--azul-light);color:var(--azul);min-width:72px;text-align:center;border:2px solid #c0d0f0;flex-shrink:0;transition:all .3s;}
+.timer-box.warn{background:#fff3e8;color:#cc5500;border-color:#ffb080;}
+.timer-box.danger{background:#fff0f0;color:#cc0000;border-color:#ffb0b0;animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.progress-wrap{margin:0 20px 6px;height:6px;background:#e0e8ff;border-radius:3px;overflow:hidden;}
+.progress-bar{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--naranja),var(--naranja-mid));transition:width .35s;}
+.nav-section{padding:8px 20px 12px;border-bottom:2px solid var(--azul-light);}
+.nav-label{font-size:.69rem;color:var(--sub);margin-bottom:6px;font-weight:700;letter-spacing:.3px;}
+.nav-grid{display:flex;flex-wrap:wrap;gap:5px;}
+.nav-sep{width:100%;font-size:.67rem;color:var(--sub);font-weight:700;margin:5px 0 3px;letter-spacing:.3px;}
+.nav-btn{width:30px;height:30px;border-radius:7px;border:2px solid #d0d8f0;background:#fff;font-size:.78rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .18s;color:var(--txt);flex-shrink:0;}
+.nav-btn:hover{border-color:var(--azul);background:var(--azul-light);}
+.nav-btn.answered{background:var(--azul);border-color:var(--azul);color:#fff;}
+.nav-btn.wrong-nav{background:var(--naranja);border-color:var(--naranja);color:#fff;}
+.nav-btn.current{border-width:3px;transform:scale(1.1);}
+.exam-body{padding:14px 20px 20px;}
+.lectura-header{font-size:.88rem;font-weight:800;color:var(--azul);margin-bottom:12px;padding:8px 12px;background:var(--azul-light);border-radius:9px;border-left:4px solid var(--azul);}
+.lectura-texto{font-size:.87rem;line-height:1.8;color:var(--txt);margin-bottom:18px;padding:14px 16px;background:#fafbff;border:1px solid #d8e0f0;border-radius:10px;max-height:260px;overflow-y:auto;}
+.lectura-texto p{margin-bottom:10px;}.lectura-texto p:last-child{margin-bottom:0;}
+.q-num{font-size:.72rem;color:var(--sub);margin-bottom:6px;font-weight:700;letter-spacing:.3px;}
+.q-text{font-size:.94rem;line-height:1.7;margin-bottom:14px;font-weight:500;}
+.options{display:flex;flex-direction:column;gap:9px;}
+.opt-btn{border:2px solid #d0d8f0;border-radius:10px;background:#fff;padding:11px 14px;text-align:left;cursor:pointer;font-size:.88rem;line-height:1.5;transition:border-color .18s,background .18s;display:flex;align-items:flex-start;gap:10px;width:100%;}
+.opt-btn:hover:not(:disabled){border-color:var(--azul);background:var(--azul-light);}
+.opt-letter{min-width:26px;height:26px;border-radius:50%;background:#e8eeff;font-weight:800;font-size:.79rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;color:var(--azul);}
+.opt-btn.correct{border-color:#27ae60;background:#eafaf1;}.opt-btn.correct .opt-letter{background:#27ae60;color:#fff;}
+.opt-btn.wrong{border-color:var(--naranja);background:#fff3f0;}.opt-btn.wrong .opt-letter{background:var(--naranja);color:#fff;}
+.opt-btn:disabled{cursor:default;}
+.explanation{display:none;margin-top:11px;background:#f8f9fe;border-left:4px solid #27ae60;padding:9px 13px;border-radius:0 8px 8px 0;font-size:.83rem;line-height:1.65;color:var(--txt);}
+.explanation.show{display:block;}.explanation.fail{border-left-color:var(--naranja);}
+.exam-footer{padding:0 20px 18px;display:flex;gap:8px;align-items:center;margin-top:12px;}
+.btn-nav{flex:1;padding:10px 5px;border-radius:10px;border:2px solid #d0d8f0;background:#fff;font-size:.85rem;font-weight:700;cursor:pointer;color:var(--txt);transition:all .18s;}
+.btn-nav:hover{border-color:var(--azul);background:var(--azul-light);}.btn-nav:disabled{opacity:.35;cursor:default;}
+.btn-entregar{padding:10px 15px;border-radius:10px;border:none;font-size:.85rem;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--naranja),var(--naranja-mid));white-space:nowrap;box-shadow:0 3px 10px rgba(255,69,0,.3);}
+#screen-timeout{text-align:center;}
+#screen-timeout h2{font-size:1.2rem;margin-bottom:10px;color:var(--naranja);}
+#screen-timeout p{color:var(--sub);margin-bottom:20px;line-height:1.6;}
+#screen-results h2{text-align:center;font-size:1.2rem;margin-bottom:14px;color:var(--azul);font-weight:800;}
+.result-summary{background:linear-gradient(135deg,var(--azul),var(--azul-dark));border-radius:14px;padding:20px;text-align:center;margin-bottom:16px;box-shadow:0 4px 16px rgba(0,51,204,.25);}
+.result-score{font-size:2.5rem;font-weight:800;color:#fff;}
+.result-label{font-size:.82rem;color:rgba(255,255,255,.8);margin-top:3px;}
+.lect-results{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.lect-card{border-radius:12px;padding:13px;border:2px solid #c0d0f0;background:var(--azul-light);}
+.lect-card-title{font-size:.68rem;font-weight:800;color:var(--azul);text-transform:uppercase;letter-spacing:.3px;margin-bottom:6px;}
+.lect-card-score{font-size:1.5rem;font-weight:800;color:var(--azul);}
+.lect-card-pct{font-size:.75rem;color:var(--sub);margin-top:2px;}
+.result-bars{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:16px;}
+.rbar-card{border-radius:11px;padding:11px 7px;text-align:center;color:#fff;}
+.rbar-val{font-size:1.2rem;font-weight:800;}.rbar-lbl{font-size:.67rem;opacity:.85;margin-top:2px;}
+.cne-block{background:#fff;border:2px solid #c0d0f0;border-radius:12px;padding:15px 17px;margin-bottom:14px;}
+.cne-title{font-size:.73rem;font-weight:800;color:var(--azul);letter-spacing:.4px;margin-bottom:9px;text-transform:uppercase;}
+.cne-score-row{display:flex;align-items:baseline;gap:8px;margin-bottom:3px;}
+.cne-score{font-size:2.4rem;font-weight:800;line-height:1;}
+.cne-max{font-size:.8rem;color:var(--sub);font-weight:600;}
+.cne-label{font-size:.8rem;font-weight:700;margin-bottom:11px;}
+.cne-scale-labels{display:flex;justify-content:space-between;font-size:.62rem;color:var(--sub);margin-bottom:3px;}
+.cne-track{height:10px;background:#e8eeff;border-radius:5px;overflow:hidden;}
+.cne-fill{height:100%;border-radius:5px;transition:width .9s ease;}
+.cne-ticks{display:flex;justify-content:space-between;margin-top:2px;}.cne-tick{font-size:.58rem;color:#aab4d4;}
+.cne-note{font-size:.67rem;color:var(--sub);margin-top:8px;line-height:1.5;border-top:1px solid #e8eeff;padding-top:6px;}
+.review-section h3{font-size:.86rem;margin-bottom:9px;font-weight:800;color:var(--azul);}
+.rev-lect-hdr{font-size:.78rem;font-weight:800;margin:12px 0 7px;padding:5px 11px;border-radius:7px;background:var(--azul-light);color:var(--azul);}
+.rev-item{border:1px solid #d8e4f8;border-radius:9px;padding:11px 13px;margin-bottom:7px;}
+.rev-header{display:flex;align-items:center;gap:6px;margin-bottom:5px;}
+.rev-badge{font-size:.67rem;font-weight:700;padding:2px 7px;border-radius:20px;}
+.rev-badge.ok{background:#d5f5e3;color:#1e8449;}.rev-badge.fail{background:#fce4e4;color:#c0392b;}.rev-badge.skip{background:#f0f0f0;color:#888;}
+.rev-num{font-size:.68rem;color:#aaa;}.rev-q{font-size:.83rem;line-height:1.5;margin-bottom:4px;}
+.rev-ans{font-size:.77rem;color:var(--sub);}.rev-ans.ok-ans{color:#1e8449;font-weight:600;}
+.rev-exp{font-size:.77rem;color:var(--txt);margin-top:4px;border-top:1px solid #eef0f8;padding-top:4px;line-height:1.5;}
+.btn-retry{background:linear-gradient(135deg,var(--azul),var(--azul-dark));color:#fff;border:none;border-radius:12px;width:100%;padding:12px;font-size:.93rem;font-weight:800;cursor:pointer;margin-top:10px;}.btn-retry:hover{opacity:.88;}
+.modal-bg{position:fixed;inset:0;background:rgba(0,20,80,.5);display:none;align-items:center;justify-content:center;z-index:999;padding:16px;}
+.modal-bg.open{display:flex;}
+.modal{background:#fff;border-radius:14px;padding:22px 18px;max-width:330px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.2);}
+.modal h3{font-size:.97rem;margin-bottom:7px;color:var(--azul);font-weight:800;}
+.modal p{font-size:.83rem;color:var(--sub);margin-bottom:16px;line-height:1.6;}
+.modal-btns{display:flex;gap:8px;}.modal-btns button{flex:1;padding:10px;border-radius:9px;border:none;font-size:.86rem;font-weight:700;cursor:pointer;}
+.btn-cancel{background:#eef0f8;color:var(--txt);}.btn-confirm{background:linear-gradient(135deg,var(--naranja),var(--naranja-mid));color:#fff;}
+@media(max-width:560px){body{padding:0 0 20px;}.wrap{padding:0 8px;}.card{padding:16px 12px;}.exam-header,.exam-body,.exam-footer,.nav-section,.progress-wrap{padding-left:13px;padding-right:13px;}.nav-btn{width:27px;height:27px;font-size:.74rem;}.result-score{font-size:2rem;}.cne-score{font-size:1.9rem;}.lect-results{grid-template-columns:1fr;}.info-grid{grid-template-columns:1fr 1fr;}}
+
+.habilidades-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+.hab-tag{background:var(--azul-light);border:1px solid #c0d0f0;border-radius:8px;
+  padding:9px 10px;font-size:.76rem;color:var(--azul);font-weight:600;
+  display:flex;align-items:center;gap:7px;}
+.q-text{white-space:pre-line;font-size:.93rem;line-height:1.8;margin-bottom:14px;font-weight:500;}
+.tip-box{background:#f0f7ff;border:1px solid #c0d8f0;border-radius:10px;
+  padding:11px 14px;margin-bottom:16px;font-size:.8rem;color:#2c5282;line-height:1.7;}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-logo"><img src="logo.png" alt="Logo" style="width:60px;height:60px;object-fit:contain"></div>
+    <div>
+      <div class="hero-title">Asesorías Académicas <span>Izamal</span></div>
+      <div class="hero-subtitle">Simulacro EXANI-II · Historia · Subárea 2: Historia Universal</div>
+      <span class="hero-badge">📜 Subárea 2: Historia Universal</span>
+    </div>
+  </div>
+  <div class="hero-stripe"></div>
+</div>
+<div class="wrap">
+<div class="card" id="screen-home">
+  <h2>Simulacro 3 — Historia Universal — Imperialismo, Guerras Mundiales y Guerra Fría</h2>
+  <p class="home-sub">Repaso general · Módulo Historia EXANI-II<br>Reactivos basados en ediciones pasadas del examen.</p>
+  <div class="habilidades-grid"><div class="hab-tag"><span>🌍</span> Imperialismo y expansión colonial (4)</div><div class="hab-tag"><span>⚔️</span> Primera y Segunda Guerra Mundial (7)</div><div class="hab-tag"><span>🧱</span> Guerra Fría y descolonización (7)</div><div class="hab-tag"><span>🌏</span> Revoluciones del siglo XX (6)</div></div>
+  <div class="info-grid">
+    <div class="info-card"><div class="val">24</div><div class="lbl">Preguntas</div></div>
+    <div class="info-card"><div class="val">40 min</div><div class="lbl">Tiempo</div></div>
+    <div class="info-card"><div class="val">V3</div><div class="lbl">Versión</div></div>
+  </div>
+  <div class="tip-box">💡 <strong>Tip EXANI-II:</strong> En Historia, los reactivos evalúan causas, consecuencias y relaciones entre eventos. Asocia cada acontecimiento con su período, personaje o impacto. Elimina opciones anacrónicas o fuera de contexto.</div>
+  <button class="btn-primary" onclick="startExam()">▶ Comenzar simulacro</button>
+</div>
+<div class="card" id="screen-exam" style="display:none;padding:0">
+  <div class="exam-header">
+    <div class="lectura-pill">📜 Subárea 2: Historia Universal</div>
+    <div class="timer-box" id="timer-box">40:00</div>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="progress-bar" style="width:0%"></div></div>
+  <div class="nav-section">
+    <div class="nav-label">Azul: correcta · Naranja: incorrecta · Gris: pendiente</div>
+    <div class="nav-grid" id="nav-grid"></div>
+  </div>
+  <div class="exam-body">
+    <div class="q-num" id="q-num"></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="options"></div>
+    <div class="explanation" id="explanation"></div>
+  </div>
+  <div class="exam-footer">
+    <button class="btn-nav" id="btn-prev" onclick="goTo(STATE.qIdx-1)">← Anterior</button>
+    <button class="btn-nav" id="btn-next-nav" onclick="goTo(STATE.qIdx+1)">Siguiente →</button>
+    <button class="btn-entregar" id="btn-entregar" style="display:none" onclick="pedirConfirmar()">Entregar</button>
+  </div>
+</div>
+<div class="card" id="screen-timeout" style="display:none">
+  <h2 style="color:var(--naranja);text-align:center;margin-bottom:10px">⏰ Tiempo agotado</h2>
+  <p style="text-align:center;color:var(--sub);margin-bottom:20px">Se agotó el tiempo. Las preguntas sin responder cuentan como incorrectas.</p>
+  <button class="btn-retry" onclick="finishAndShow()">Ver resultados →</button>
+</div>
+<div class="card" id="screen-results" style="display:none">
+  <h2>📊 Resultados del simulacro</h2>
+  <div class="result-summary"><div class="result-score" id="res-score">—</div><div class="result-label">Reactivos correctos · 24 preguntas</div></div>
+  <div class="cne-block">
+    <div class="cne-title">📊 Índice CENEVAL Estimado</div>
+    <div class="cne-score-row"><span class="cne-score" id="cne-val">—</span><span class="cne-max">/ 1300</span></div>
+    <div class="cne-label" id="cne-lbl"></div>
+    <div class="cne-scale-labels"><span>700</span><span>800</span><span>900</span><span>1000</span><span>1100</span><span>1200</span><span>1300</span></div>
+    <div class="cne-track"><div class="cne-fill" id="cne-bar" style="width:0%"></div></div>
+    <div class="cne-ticks"><span class="cne-tick">▲Mín</span><span class="cne-tick" style="margin:0 auto">▲Media(1000)</span><span class="cne-tick">Máx▲</span></div>
+    <div class="cne-note" id="cne-note"></div>
+  </div>
+  <div class="result-bars">
+    <div class="rbar-card" style="background:#27ae60"><div class="rbar-val" id="res-ok">0</div><div class="rbar-lbl">Correctas</div></div>
+    <div class="rbar-card" style="background:var(--naranja)"><div class="rbar-val" id="res-fail">0</div><div class="rbar-lbl">Incorrectas</div></div>
+    <div class="rbar-card" style="background:#95a5a6"><div class="rbar-val" id="res-skip">0</div><div class="rbar-lbl">Sin responder</div></div>
+  </div>
+  <div class="review-section"><h3>Revisión detallada</h3><div id="review-list"></div></div>
+  <button class="btn-retry" onclick="retryExam()">🔄 Intentar de nuevo</button>
+</div>
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <h3>¿Entregar el simulacro?</h3><p id="modal-msg"></p>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="cerrarModal()">Cancelar</button>
+      <button class="btn-confirm" onclick="confirmarEntrega()">Entregar</button>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+const BANCO = [
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles fueron los principales ejes de la política económica imperialista entre 1870 y 1914?",
+"a": "La distribución equitativa de los recursos naturales entre las naciones colonizadas y las potencias.",
+"b": "La búsqueda de materias primas, nuevos mercados para sus productos industriales, inversión de capitales excedentes y mano de obra barata en territorios de Asia, África y Oceanía.",
+"c": "La industrialización de los países colonizados para convertirlos en socios comerciales.",
+"correcta": "b",
+"exp": "El imperialismo (1870-1914) tuvo como ejes económicos: (1) Obtención de materias primas baratas (caucho, cobre, marfil, petróleo). (2) Nuevos mercados para colocar los excedentes de producción industrial. (3) Inversión de capitales excedentes con altas tasas de retorno. (4) Mano de obra barata o esclava. Las potencias imperialistas (Gran Bretaña, Francia, Bélgica, Alemania, Japón, EUA) se repartieron África, Asia y Oceanía mediante la Conferencia de Berlín (1884-85)."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Qué fue la Conferencia de Berlín (1884-1885) y cuál fue su impacto en África?",
+"a": "Una conferencia de paz que puso fin a las guerras napoleónicas.",
+"b": "Una reunión de potencias europeas que acordaron las reglas para el reparto colonial de África, sin consultar a sus habitantes.",
+"c": "Una cumbre diplomática que estableció los límites de los países latinoamericanos.",
+"correcta": "b",
+"exp": "La Conferencia de Berlín (noviembre 1884 - febrero 1885) fue convocada por Bismarck con representantes de 14 naciones. Estableció las reglas para la ocupación efectiva del territorio africano y el reparto colonial. Sin la participación de ningún africano, Europa se dividió el continente: Gran Bretaña se quedó con el este y sur; Francia con el noroeste; Bélgica con el Congo; Alemania y Portugal con varios territorios. Este reparto artificial ignoró fronteras étnicas y tribales, generando conflictos que persisten hoy."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles fueron las principales causas de la Primera Guerra Mundial (1914-1918)?",
+"a": "La invasión de Alemania a Polonia y la respuesta militar de la URSS.",
+"b": "El asesinato del archiduque Francisco Fernando, el sistema de alianzas, el militarismo, el nacionalismo exacerbado y las rivalidades imperialistas.",
+"c": "La revolución comunista en Rusia que amenazó al resto de Europa.",
+"correcta": "b",
+"exp": "Las causas de la Primera Guerra Mundial se resumen en MAIN: Militarismo (carrera armamentista entre las potencias), Alianzas (Triple Alianza: Alemania, Austria-Hungría, Italia vs. Triple Entente: Francia, Rusia, Gran Bretaña), Imperialismo (rivalidades coloniales) y Nacionalismo (movimientos separatistas en los Balcanes). El detonante fue el asesinato del archiduque Francisco Fernando de Austria en Sarajevo (28 junio 1914) por el nacionalista serbio Gavrilo Princip."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles fueron las principales consecuencias del Tratado de Versalles (1919) al finalizar la Primera Guerra Mundial?",
+"a": "Estableció la igualdad entre los países vencedores y vencidos para garantizar la paz duradera.",
+"b": "Impuso a Alemania condiciones humillantes: responsabilidad exclusiva de la guerra, enormes reparaciones económicas, pérdida de territorios y limitación de su ejército, sembrando el resentimiento que llevó al nazismo.",
+"c": "Dividió Europa en dos bloques: el capitalista y el comunista.",
+"correcta": "b",
+"exp": "El Tratado de Versalles (28 junio 1919) fue duramente criticado por su carácter punitivo: (1) Cláusula de culpabilidad: Alemania reconocía ser la única responsable de la guerra. (2) Reparaciones: 132 mil millones de marcos oro (deuda impagable). (3) Pérdida territorial: Alsacia-Lorena (a Francia), el Corredor Polaco, colonias africanas y asiáticas. (4) Limitación militar: ejército a 100,000 hombres. Estas condiciones generaron humillación y crisis económica que Hitler aprovechó para ascender al poder."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles fueron las causas del ascenso del nazismo en Alemania durante la década de 1930?",
+"a": "La prosperidad económica alemana que permitió financiar el partido nazi.",
+"b": "La crisis económica de 1929, el resentimiento por el Tratado de Versalles, la debilidad de la República de Weimar y la habilidad demagógica de Hitler para capitalizar el descontento.",
+"c": "La invasión soviética que obligó a los alemanes a elegir un gobierno fuerte.",
+"correcta": "b",
+"exp": "El nazismo ascendió por la confluencia de factores: (1) Crisis de 1929: desempleo masivo en Alemania (6 millones de desempleados en 1932). (2) Resentimiento por el Tratado de Versalles. (3) Debilidad de la República de Weimar (sistema democrático que no supo responder a la crisis). (4) Propaganda nazi y habilidad demagógica de Hitler que culpaba a los judíos y comunistas de los males alemanes. (5) Apoyo de industriales y grandes propietarios que veían en Hitler un freno al comunismo."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles son las principales causas de la Segunda Guerra Mundial (1939-1945)?",
+"a": "El ataque japonés a Pearl Harbor y la declaración de guerra de EUA a Japón.",
+"b": "El crecimiento de regímenes totalitarios (nazismo, fascismo), las condiciones del Tratado de Versalles, la política de apaciguamiento ante Hitler y la invasión nazi a Polonia.",
+"c": "La rivalidad entre EUA y la URSS por el control de Europa durante la Guerra Fría.",
+"correcta": "b",
+"exp": "Las causas de la Segunda Guerra Mundial: (1) El nazismo y fascismo: regímenes expansionistas (Alemania, Italia, Japón). (2) Efecto del Tratado de Versalles: humillación alemana y crisis económica. (3) Política de apaciguamiento: el Pacto de Múnich (1938) cedió Checoslovaquia a Hitler sin resistencia. (4) Invasión nazi a Polonia (1 septiembre 1939): detonante que obligó a Francia y Gran Bretaña a declarar la guerra. Pearl Harbor (1941) llevó a EUA al conflicto."
+},
+{
+"tipo": "asoc",
+"enunciado": "Relaciona cada evento de la Segunda Guerra Mundial con su significado.\n1. Holocaust  2. D-Day (6 junio 1944)  3. Hiroshima y Nagasaki (6 y 9 agosto 1945)  4. Pacto Molotov-Ribbentrop (1939)\n—\na) Acuerdo de no agresión entre la URSS y Alemania nazi que permitió la invasión de Polonia.\nb) Bombardeo atómico de EUA sobre Japón que aceleró la rendición japonesa.\nc) El desembarco aliado en Normandía que abrió el frente occidental.\nd) El exterminio sistemático de 6 millones de judíos y otros grupos por el régimen nazi.",
+"a": "1d - 2c - 3b - 4a",
+"b": "1c - 2b - 3a - 4d",
+"c": "1b - 2a - 3d - 4c",
+"correcta": "a",
+"exp": "Holocausto (1d): el genocidio nazi de 6 millones de judíos + millones de gitanos, discapacitados, homosexuales, etc. D-Day (2c): 6 de junio de 1944, desembarco aliado en Normandía (Francia), fue el mayor desembarco anfibio de la historia. Hiroshima/Nagasaki (3b): 6 y 9 agosto 1945, las únicas bombas atómicas usadas en guerra; Japón se rindió el 15 de agosto. Pacto M-R (4a): agosto 1939, acuerdo secreto URSS-Alemania para repartirse Polonia."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles fueron las principales consecuencias de la Segunda Guerra Mundial?",
+"a": "La colonización de Asia y África por parte de los países vencedores.",
+"b": "La polarización del mundo en dos bloques (capitalista-EUA y comunista-URSS), la creación de la ONU, la descolonización y la reconstrucción europea con el Plan Marshall.",
+"c": "El surgimiento de China como la principal potencia mundial tras la guerra.",
+"correcta": "b",
+"exp": "Las consecuencias de la Segunda GM: (1) ~57-70 millones de muertos. (2) División del mundo en dos bloques: capitalista (EUA) y comunista (URSS) → inicio de la Guerra Fría. (3) Creación de la ONU (1945) para mantener la paz. (4) Plan Marshall (1948): EUA financió la reconstrucción de Europa occidental. (5) Juicios de Núremberg (1945-46): crímenes de guerra y contra la humanidad. (6) Proceso de descolonización en Asia y África. (7) Fundación del Estado de Israel (1948)."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Qué fue la Guerra Fría (1947-1991) y cuáles fueron sus características principales?",
+"a": "Una guerra convencional entre EUA y la URSS por el control de Europa.",
+"b": "Un conflicto político, ideológico y estratégico entre EUA (bloque capitalista) y la URSS (bloque comunista), caracterizado por la carrera armamentista nuclear, guerras por proxy y rivalidad tecnológica.",
+"c": "Un conflicto militar entre las potencias coloniales europeas y sus excolonias.",
+"correcta": "b",
+"exp": "La Guerra Fría fue una confrontación global entre dos superpotencias y sus respectivos bloques que NO llegó a un enfrentamiento militar directo (de ahí 'fría'). Características: (1) Carrera armamentista nuclear (disuasión mutua, MAD). (2) Guerras por proxy: conflictos regionales donde EUA y URSS apoyaban a bandos opuestos (Corea, Vietnam, Angola, Nicaragua). (3) Carrera espacial. (4) Propaganda ideológica. (5) División de Alemania y Berlín. (6) Organizaciones como la OTAN (occidental) y el Pacto de Varsovia (comunista)."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles fueron las causas del proceso de descolonización tras la Segunda Guerra Mundial?",
+"a": "Las potencias coloniales decidieron voluntariamente otorgar la independencia a sus colonias.",
+"b": "El debilitamiento de las potencias coloniales europeas, el auge de los movimientos nacionalistas en Asia y África, y la presión de EUA y la URSS que apoyaban la autodeterminación.",
+"c": "La ONU obligó militarmente a las potencias coloniales a abandonar sus territorios.",
+"correcta": "b",
+"exp": "La descolonización (1945-1975) tuvo múltiples causas: (1) Debilitamiento económico y político de Europa tras la Segunda GM. (2) Movimientos nacionalistas en Asia (India, Vietnam, Indonesia) y África que luchaban por la independencia. (3) Principio de autodeterminación de los pueblos consagrado en la Carta de la ONU (1945). (4) EUA y URSS, aunque por razones distintas, presionaban contra el colonialismo europeo. (5) Las guerras de independencia (Argelia, Vietnam, Kenya, Angola)."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Qué fue la Doctrina Truman y cuál fue su importancia en la Guerra Fría?",
+"a": "La política económica de EUA para reconstruir Europa después de la Segunda GM.",
+"b": "La política exterior del presidente Harry Truman (1947) que comprometía a EUA a apoyar a los países amenazados por el expansionismo soviético, iniciando formalmente la política de contención.",
+"c": "El plan de EUA para crear la OTAN como alianza militar contra la URSS.",
+"correcta": "b",
+"exp": "La Doctrina Truman (1947) fue enunciada en el discurso de Truman al Congreso en respuesta a la amenaza comunista en Grecia y Turquía. Estableció que EUA apoyaría a los 'pueblos libres que resisten los intentos de subyugación'. Fue la base de la política de 'contención' del comunismo (George Kennan). Marcó el inicio formal de la Guerra Fría y justificó la intervención estadounidense en Corea, Vietnam y otras regiones."
+},
+{
+"tipo": "asoc",
+"enunciado": "Relaciona cada evento de la Guerra Fría con su descripción.\n1. Muro de Berlín  2. Crisis de los misiles en Cuba (1962)  3. Plan Marshall (1948)  4. Perestroika y Glasnost\n—\na) Políticas de reforma económica y apertura política de Gorbachov que aceleraron el fin de la URSS.\nb) Programa de EUA para reconstruir económicamente Europa occidental y contener el comunismo.\nc) El enfrentamiento más cercano al conflicto nuclear durante la Guerra Fría.\nd) Símbolo de la división entre el mundo capitalista y comunista, construido en 1961.",
+"a": "1d - 2c - 3b - 4a",
+"b": "1c - 2b - 3a - 4d",
+"c": "1b - 2d - 3c - 4a",
+"correcta": "a",
+"exp": "Muro de Berlín (1d): construido el 13 de agosto de 1961 por la RDA para evitar la fuga masiva hacia Occidente; derribado el 9 de noviembre de 1989. Crisis de Cuba (2c): octubre 1962, la URSS instaló misiles nucleares en Cuba; Kennedy y Khrushchev negociaron la retirada; el momento más peligroso de la GF. Plan Marshall (3b): 1948-1952, EUA aportó $13 mil millones para reconstruir Europa occidental. Perestroika/Glasnost (4a): reformas de Gorbachov (1985-91) que desintegraron la URSS en 1991."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles fueron las consecuencias de la caída del Muro de Berlín en 1989?",
+"a": "Llevó al fortalecimiento del sistema comunista en Europa del Este.",
+"b": "Simbolizó el fin de la Guerra Fría, permitió la reunificación de Alemania (1990) y desencadenó el colapso de los regímenes comunistas en Europa del Este.",
+"c": "La caída del muro solo tuvo consecuencias simbólicas, sin impacto político real.",
+"correcta": "b",
+"exp": "La caída del Muro de Berlín (9 de noviembre de 1989) fue el símbolo del fin de la Guerra Fría y del comunismo europeo. Consecuencias: (1) Reunificación alemana (3 octubre 1990). (2) Revoluciones de terciopelo en Europa del Este: caída de regímenes comunistas en Checoslovaquia, Polonia, Hungría, Rumania, Bulgaria. (3) Desintegración de la URSS (diciembre 1991): 15 repúblicas independientes. (4) Fin de la Guerra Fría y consolidación del modelo capitalista occidental."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál fue el papel de la ONU (Organización de las Naciones Unidas) en el orden mundial posterior a 1945?",
+"a": "La ONU fue creada por EUA y la URSS para dividir el mundo en dos zonas de influencia.",
+"b": "Fue creada en 1945 para mantener la paz y la seguridad internacional, promover los derechos humanos y el desarrollo, sustituyendo a la ineficaz Sociedad de Naciones.",
+"c": "La ONU fue creada exclusivamente como un organismo económico para regular el comercio internacional.",
+"correcta": "b",
+"exp": "La ONU se fundó el 24 de octubre de 1945 con la Carta de San Francisco, sustituyendo a la Sociedad de Naciones (que fracasó en prevenir la Segunda GM). Objetivos: mantener la paz y seguridad internacional, desarrollar relaciones amistosas entre naciones, cooperar en solucionar problemas económicos/sociales/humanitarios y promover los derechos humanos. Su órgano principal de seguridad es el Consejo de Seguridad (5 miembros permanentes con veto: EUA, Rusia, China, Francia y Reino Unido)."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles fueron las características del proceso de descolonización en África?",
+"a": "Fue un proceso pacífico y ordenado en el que las potencias coloniales prepararon gradualmente la independencia de sus colonias.",
+"b": "Fue un proceso complejo que combinó negociaciones pacíficas con guerras de liberación nacional, resultado en la independencia de la mayoría de países africanos entre 1950 y 1975.",
+"c": "África se independizó completamente en 1945 al finalizar la Segunda Guerra Mundial.",
+"correcta": "b",
+"exp": "La descolonización africana fue compleja: algunas independencias fueron pacíficas (Ghana, 1957) pero otras implicaron guerras sangrientas: Argelia contra Francia (1954-1962, 1.5 millones de muertos), Congo Belga (independencia caótica en 1960), Angola y Mozambique contra Portugal (hasta 1975). La Conferencia de Bandung (1955) impulsó el movimiento de No Alineados. El 'Año de África' (1960) vio la independencia de 17 países. La frontera artificial de Berlín (1884) generó conflictos étnicos posindependencia."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles fueron las consecuencias de la Guerra de Vietnam (1955-1975)?",
+"a": "EUA logró su objetivo de evitar la unificación de Vietnam bajo el comunismo.",
+"b": "EUA sufrió su primera derrota militar importante: Vietnam se unificó bajo un gobierno comunista en 1975, con enorme costo humano y daño a la credibilidad de EUA.",
+"c": "Vietnam se convirtió en un aliado estratégico de EUA en Asia.",
+"correcta": "b",
+"exp": "La Guerra de Vietnam (donde EUA apoyó al Vietnam del Sur contra el comunista Vietnam del Norte, apoyado por la URSS y China): (1) EUA retiró sus tropas en 1973 (Acuerdos de París). (2) En 1975, el Norte conquistó el Sur: Saigón cayó el 30 de abril de 1975. (3) ~58,000 soldados estadounidenses y ~2-3 millones de vietnamitas murieron. (4) Generó el 'síndrome de Vietnam': trauma psicológico y renuencia de EUA a intervenir militarmente. (5) Vietnam se unificó como República Socialista de Vietnam."
+},
+{
+"tipo": "asoc",
+"enunciado": "Relaciona cada potencia con su bloque durante la Guerra Fría.\n1. Estados Unidos  2. Unión Soviética  3. China Maoísta (1950s)  4. Yugoslavia bajo Tito\n—\na) Socialismo independiente: No alineada con la URSS ni con EUA.\nb) Bloque comunista (Pacto de Varsovia, COMECON).\nc) Aliado inicial del bloque comunista, luego ruptura sino-soviética.\nd) Bloque capitalista (OTAN, Plan Marshall).",
+"a": "1d - 2b - 3c - 4a",
+"b": "1b - 2d - 3a - 4c",
+"c": "1c - 2a - 3d - 4b",
+"correcta": "a",
+"exp": "EUA (1d): lideró el bloque capitalista occidental (OTAN, Plan Marshall, Doctrina Truman). URSS (2b): lideró el bloque comunista (Pacto de Varsovia, COMECON). China Maoísta (3c): aliada de la URSS hasta la ruptura sino-soviética (1960-1963) por diferencias ideológicas. Yugoslavia de Tito (4a): socialismo no alineado; Tito rechazó la tutela soviética y fundó el Movimiento de Países No Alineados (1961)."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles fueron las causas del fin de la Guerra Fría y la desintegración de la URSS (1989-1991)?",
+"a": "EUA ganó una guerra convencional contra la URSS que la obligó a rendirse.",
+"b": "La crisis económica soviética, el fracaso en Afganistán, las reformas de Gorbachov (perestroika y glasnost) y los movimientos independentistas en las repúblicas soviéticas.",
+"c": "La muerte de Stalin fue la única causa del fin de la URSS.",
+"correcta": "b",
+"exp": "El fin de la URSS tuvo múltiples causas: (1) Crisis económica: el modelo soviético era ineficiente, no podía competir con Occidente. (2) Guerra de Afganistán (1979-1989): costosa y sin victoria (el 'Vietnam soviético'). (3) Reformas de Gorbachov: perestroika (reestructuración económica) y glasnost (apertura/transparencia) liberaron fuerzas que el sistema no pudo controlar. (4) Movimientos independentistas en las repúblicas bálticas y otras. (5) La URSS se disolvió formalmente el 25 de diciembre de 1991 en 15 repúblicas."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Qué fue la Sociedad de Naciones y por qué fracasó?",
+"a": "Fue la organización predecesora de la ONU fundada en 1945.",
+"b": "Fue una organización internacional fundada en 1919 (Tratado de Versalles) para mantener la paz, que fracasó porque EUA no se unió, carecía de ejército propio y no pudo detener las agresiones de las potencias fascistas.",
+"c": "Fue una alianza militar entre las potencias vencedoras de la Primera Guerra Mundial.",
+"correcta": "b",
+"exp": "La Sociedad de Naciones fue propuesta por el presidente Wilson en sus '14 Puntos' e incluida en el Tratado de Versalles (1919). Paradójicamente, EUA no ratificó su participación (el Senado la rechazó). Sin EUA ni una fuerza militar propia, la Sociedad fue incapaz de detener las agresiones de Japón en Manchuria (1931), Italia en Etiopía (1935) o Alemania en Checoslovaquia (1938). Fue disuelta en 1946 y sustituida por la ONU."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles fueron las principales características de la Alemania nazi bajo el gobierno de Hitler (1933-1945)?",
+"a": "Fue un gobierno democrático que llegó al poder por elecciones y respetó la constitución.",
+"b": "Fue un régimen totalitario, racista y ultranacionalista: partido único (NSDAP), culto al líder, antisemitismo, persecución de minorías, expansionismo territorial y el Holocausto.",
+"c": "El nazismo fue un movimiento pacifista que buscaba restaurar la dignidad alemana sin conflictos armados.",
+"correcta": "b",
+"exp": "El nazismo (Nationalsozialistismus) fue un régimen totalitario con características: (1) Partido único: NSDAP, Estado totalitario. (2) Culto al Führer (Hitler). (3) Racismo y antisemitismo: persecución y exterminio de judíos (Holocausto/Shoá: 6 millones), gitanos, discapacitados, homosexuales. (4) Ultranacionalismo: Lebensraum (espacio vital) justificaba la expansión territorial. (5) Propaganda masiva (Goebbels). (6) Militarismo. Llevó a Europa a la más destructiva guerra de la historia."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Qué fue la 'Crisis de los Misiles de Cuba' en 1962 y cómo se resolvió?",
+"a": "Fue una crisis diplomática entre Cuba y EUA por el embargo comercial.",
+"b": "Fue el momento más tenso de la Guerra Fría: la URSS instaló misiles nucleares en Cuba; Kennedy impuso un bloqueo naval y exigió su retiro; Khrushchev accedió a cambio de que EUA no invadiera Cuba y retirara misiles de Turquía.",
+"c": "Fue una invasión militar de EUA a Cuba para derrocar a Fidel Castro.",
+"correcta": "b",
+"exp": "La Crisis de los Misiles (16-28 octubre 1962) fue el punto más cercano a una guerra nuclear: (1) La URSS instaló misiles nucleares en Cuba. (2) Kennedy impuso cuarentena naval. (3) 13 días de negociaciones en las que el mundo estuvo al borde del apocalipsis nuclear. (4) Resolución: Khrushchev retiró los misiles a cambio de que EUA prometiera no invadir Cuba y retirara sus misiles Jupiter de Turquía (en secreto). Después se instaló el 'teléfono rojo' entre Moscú y Washington."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál fue la importancia de la Declaración Universal de los Derechos Humanos (1948)?",
+"a": "Fue un tratado militar que reemplazó a los acuerdos de Versalles.",
+"b": "Fue el primer documento internacional que reconoció un conjunto de derechos fundamentales inalienables para todos los seres humanos, adoptado por la ONU en 1948.",
+"c": "Fue una declaración exclusiva de los países europeos vencedores de la Segunda GM.",
+"correcta": "b",
+"exp": "La Declaración Universal de los Derechos Humanos fue adoptada por la Asamblea General de la ONU el 10 de diciembre de 1948 en París. Reconoce 30 artículos de derechos fundamentales: vida, libertad, seguridad, igualdad ante la ley, prohibición de la tortura, libertad de expresión, educación, participación política, entre otros. Aunque no es un tratado vinculante, sirvió de base para los Pactos Internacionales de Derechos Civiles y Políticos y de Derechos Económicos, Sociales y Culturales (1966)."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuál fue la importancia histórica de la Revolución Rusa de 1917?",
+"a": "Estableció la primera democracia socialista con elecciones libres en Rusia.",
+"b": "Fue la primera revolución comunista exitosa, que llevó al poder a los bolcheviques bajo Lenin, creando la URSS y el primer Estado socialista de la historia.",
+"c": "Restauró al Zar Nicolás II en el poder tras un breve período de gobierno provisional.",
+"correcta": "b",
+"exp": "La Revolución Rusa de 1917 tuvo dos fases: Revolución de Febrero (derroca al Zar Nicolás II, establece Gobierno Provisional) y Revolución de Octubre (los bolcheviques de Lenin toman el poder). Consecuencias: (1) Fin del Imperio Ruso y de la dinastía Romanov. (2) Creación de la URSS (1922), el primer Estado socialista del mundo. (3) Guerra Civil rusa (1918-1922). (4) Inspiró movimientos comunistas mundiales. (5) Polarizó el mundo entre capitalismo y socialismo, sembrando las semillas de la Guerra Fría."
+},
+{
+"tipo": "regular",
+"enunciado": "¿Cuáles fueron las consecuencias más importantes del proceso de descolonización en Asia?",
+"a": "Los países asiáticos se mantuvieron bajo control europeo pero con mayor autonomía.",
+"b": "El proceso creó nuevos Estados independientes (India-Pakistán 1947, Indonesia 1945, Vietnam 1954) pero heredó conflictos religiosos, étnicos y fronterizos que derivaron en guerras.",
+"c": "La descolonización en Asia fue exclusivamente pacífica y no generó conflictos.",
+"correcta": "b",
+"exp": "La descolonización asiática incluyó: (1) India: independencia en 1947 con la partición entre India (hindú) y Pakistán (musulmán); violencia masiva (~1 millón de muertos). (2) Vietnam: guerra de independencia contra Francia (1946-1954), luego guerra con EUA (1955-1975). (3) Indonesia: independencia de Holanda en 1945-1949. (4) Corea: dividida en Norte (comunista) y Sur (capitalista) en 1945; guerra coreana (1950-1953). Muchos de estos conflictos se enmarcaron en la lógica de la Guerra Fría."
+}
+];
+const TIEMPO_MIN = 40;
+const STATE = {qIdx:0,answers:{},timerSec:0,timerID:null};
+const $=id=>document.getElementById(id);
+const show=id=>$(id).style.display='block';
+const hide=id=>$(id).style.display='none';
+function fmtT(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function calcCNE(c,t){if(!t)return 1000;const z=((c/t)*100-50)/16.67;return Math.min(1300,Math.max(700,Math.round(1000+100*z)));}
+function cneColor(c){return c>=1050?'#1e8449':c>=950?'#d4ac0d':'#cc3300';}
+function cneLabel(c){return c>=1100?'Muy por encima de la media':c>=1050?'Por encima de la media':c>=950?'Cerca de la media':c>=900?'Por debajo de la media':'Muy por debajo de la media';}
+function shuffleReactivo(r){
+  if(r._opts)return;
+  const tc=r[r.correcta];
+  let opts=[{l:'a',t:r.a},{l:'b',t:r.b},{l:'c',t:r.c}];
+  if(r.tipo!=='asoc'&&r.tipo!=='comp'){
+    for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}
+  }
+  r._opts=opts; r._answerKey=opts.find(o=>o.t===tc).l;
+}
+function startExam(){
+  STATE.qIdx=0;STATE.answers={};
+  BANCO.forEach(r=>{delete r._opts;delete r._answerKey;shuffleReactivo(r);});
+  hide('screen-home');buildNavGrid();show('screen-exam');startTimer();renderQ();
+}
+function retryExam(){hide('screen-results');startExam();}
+function startTimer(){
+  STATE.timerSec=TIEMPO_MIN*60;renderTimer();
+  STATE.timerID=setInterval(()=>{STATE.timerSec--;renderTimer();
+    if(STATE.timerSec<=0){clearInterval(STATE.timerID);timeOut();}},1000);
+}
+function renderTimer(){
+  const tb=$('timer-box');tb.textContent=fmtT(STATE.timerSec);
+  tb.className='timer-box'+(STATE.timerSec<=60?' danger':STATE.timerSec<=180?' warn':'');
+}
+function timeOut(){hide('screen-exam');show('screen-timeout');}
+function finishAndShow(){hide('screen-timeout');showResults();}
+function buildNavGrid(){
+  const g=$('nav-grid');g.innerHTML='';
+  BANCO.forEach((r,i)=>{
+    const b=document.createElement('button');
+    b.className='nav-btn';b.id='nb-'+i;b.textContent=i+1;b.title=r.tipo;
+    b.onclick=(()=>{const x=i;return()=>goTo(x);})();
+    g.appendChild(b);
+  });
+  updateNav();
+}
+function updateNav(){
+  BANCO.forEach((r,i)=>{
+    const b=$('nb-'+i);if(!b)return;
+    let cls='nav-btn';
+    if(STATE.answers.hasOwnProperty(i))cls+=STATE.answers[i]===r._answerKey?' answered':' wrong-nav';
+    if(i===STATE.qIdx)cls+=' current';
+    b.className=cls;
+  });
+  $('progress-bar').style.width=(Object.keys(STATE.answers).length/BANCO.length*100)+'%';
+}
+function goTo(i){if(i<0||i>=BANCO.length)return;STATE.qIdx=i;renderQ();}
+function renderQ(){
+  const r=BANCO[STATE.qIdx],n=BANCO.length,i=STATE.qIdx;
+  $('q-num').textContent='Pregunta '+(i+1)+' de '+n;
+  $('q-text').textContent=r.enunciado;
+  $('btn-prev').disabled=i===0;
+  $('btn-next-nav').disabled=i===n-1;
+  $('btn-entregar').style.display=i===n-1?'block':'none';
+  const con=$('options');con.innerHTML='';
+  const saved=STATE.answers.hasOwnProperty(i)?STATE.answers[i]:null;
+  const answered=saved!==null,cl=r._answerKey;
+  r._opts.forEach(o=>{
+    const btn=document.createElement('button');
+    btn.className='opt-btn';btn.dataset.key=o.l;
+    const sm=r.tipo==='asoc'||r.tipo==='comp';
+    btn.innerHTML='<span class="opt-letter">'+o.l.toUpperCase()+'</span><span style="'+(sm?'font-size:.83rem;line-height:1.6;':'')+'">'+o.t+'</span>';
+    if(answered){
+      btn.disabled=true;
+      if(saved===cl){if(o.l===cl)btn.classList.add('correct');}
+      else{if(o.l===saved)btn.classList.add('wrong');if(o.l===cl)btn.classList.add('correct');}
+    }else{btn.onclick=()=>selectOpt(o.l,btn);}
+    con.appendChild(btn);
+  });
+  const ex=$('explanation');
+  if(answered){
+    const ok=saved===cl;
+    ex.innerHTML=(ok?'✅ ':'❌ ')+(r.exp||'Respuesta correcta: '+cl.toUpperCase());
+    ex.className='explanation show'+(ok?'':' fail');
+  }else{ex.className='explanation';ex.innerHTML='';}
+  updateNav();
+}
+function selectOpt(key,cb){
+  const r=BANCO[STATE.qIdx];STATE.answers[STATE.qIdx]=key;
+  const cl=r._answerKey,ok=key===cl;
+  document.querySelectorAll('.opt-btn').forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.key===cl)b.classList.add('correct');
+    if(b===cb&&!ok)b.classList.add('wrong');
+  });
+  const ex=$('explanation');
+  ex.innerHTML=(ok?'✅ ':'❌ ')+(r.exp||'Respuesta correcta: '+cl.toUpperCase());
+  ex.className='explanation show'+(ok?'':' fail');
+  updateNav();
+}
+function pedirConfirmar(){
+  const p=BANCO.length-Object.keys(STATE.answers).length;
+  $('modal-msg').innerHTML=p>0?'Tienes <strong>'+p+'</strong> pregunta(s) sin responder. ¿Entregar?':'¿Entregar el simulacro?';
+  $('modal-bg').classList.add('open');
+}
+function cerrarModal(){$('modal-bg').classList.remove('open');}
+function confirmarEntrega(){cerrarModal();clearInterval(STATE.timerID);hide('screen-exam');showResults();}
+function showResults(){
+  let c=0,w=0,sk=0;
+  const porTipo={};
+  BANCO.forEach((r,i)=>{
+    const t=r.tipo||'regular';
+    if(!porTipo[t])porTipo[t]={c:0,t2:0,nom:t};
+    porTipo[t].t2++;
+    if(!STATE.answers.hasOwnProperty(i))sk++;
+    else if(STATE.answers[i]===r._answerKey){c++;porTipo[t].c++;}
+    else w++;
+  });
+  const tot=BANCO.length,pct=Math.round(c/tot*100),cne=calcCNE(c,tot),col=cneColor(cne);
+  $('res-score').textContent=c+'/'+tot+' ('+pct+'%)';
+  $('res-ok').textContent=c;$('res-fail').textContent=w;$('res-skip').textContent=sk;
+  $('cne-val').textContent=cne;$('cne-val').style.color=col;
+  $('cne-lbl').textContent=cneLabel(cne);$('cne-lbl').style.color=col;
+  $('cne-bar').style.width=((cne-700)/600*100)+'%';$('cne-bar').style.background=col;
+  $('cne-note').textContent='Estimado con '+c+' aciertos de '+tot+' ('+pct+'%). Z=(X-50)/16.67, ICNE=1000+100Z.';
+  const rv=$('review-list');rv.innerHTML='';
+  BANCO.forEach((r,i)=>{
+    const g=STATE.answers[i],cl=r._answerKey;
+    const om={};r._opts.forEach(o=>om[o.l]=o.t);
+    let st='skip',bd='Sin responder';
+    if(g){st=g===cl?'ok':'fail';bd=g===cl?'Correcta':'Incorrecta';}
+    rv.innerHTML+='<div class="rev-item"><div class="rev-header">'
+      +'<span class="rev-badge '+st+'">'+bd+'</span>'
+      +'<span class="rev-num">P.'+(i+1)+'</span></div>'
+      +'<div class="rev-q" style="white-space:pre-line;">'+r.enunciado+'</div>'
+      +(g?'<div class="rev-ans">Tu resp: '+g.toUpperCase()+') '+(om[g]||'')+'</div>':'')
+      +(g!==cl?'<div class="rev-ans ok-ans">✓ Correcta: '+cl.toUpperCase()+') '+(om[cl]||'')+'</div>':'')
+      +(r.exp?'<div class="rev-exp">💡 '+r.exp+'</div>':'')
+      +'</div>';
+  });
+  show('screen-results');
+}
+
+</script>
+</body>
+</html>
